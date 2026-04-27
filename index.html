@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+    <title>משחק הקפיצות של הצפרדע</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Alef:wght@400;700&family=Rubik:wght@600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <div class="header-row">
+        <header class="top-panel">
+          <p class="target-title">עזרי לצפרדע לפתור:</p>
+          <p class="target-expression" id="targetExpression" dir="ltr">6 × 4</p>
+          <p class="target-meaning" id="targetMeaning">6 קפיצות של 4</p>
+        </header>
+
+        <aside class="status-panel hidden" id="statusPanel" aria-live="polite">
+          <p class="status-title">כל הכבוד!</p>
+          <p class="status-subtitle">סיימת את התרגיל</p>
+        </aside>
+      </div>
+
+      <section class="progress-panel">
+        <p class="jump-progress" id="jumpProgress">עוד לא קפצנו.</p>
+        <p class="jump-equation" id="jumpEquation">0 קפיצות של 4 = 0</p>
+        <p class="micro-feedback" id="microFeedback" aria-live="polite"></p>
+      </section>
+
+      <main class="pond-viewport" id="pondViewport" aria-label="בריכת עלים">
+        <div class="pond" id="pond">
+          <div class="frog" id="frog" aria-hidden="true"></div>
+        </div>
+      </main>
+
+      <section class="completion-overlay hidden" id="completionPanel" role="dialog" aria-modal="true" aria-label="סיום תרגיל">
+        <div class="completion-card">
+          <p class="completion-title">כל הכבוד!</p>
+          <p class="completion-path" id="completionPath" dir="ltr"></p>
+          <p class="completion-meaning" id="completionMeaning"></p>
+          <p class="completion-equation" id="completionEquation" dir="ltr"></p>
+          <div class="completion-actions">
+            <button class="action-btn primary" id="nextRoundBtn" type="button">תרגיל חדש</button>
+            <button class="action-btn secondary" id="shareBtn" type="button">שתפי תוצאות עם אבא</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="start-screen" id="startScreen">
+      <div class="start-card">
+        <h1>משחק הקפיצות של הצפרדע</h1>
+        <p>קופצים בעלים ולומדים את לוח הכפל</p>
+        <p class="start-help">בכל תרגיל הצפרדע קופצת בקפיצות שוות. בחרי בכל פעם את העלה הבא.</p>
+        <button class="action-btn primary" id="startBtn" type="button">בואי נתחיל</button>
+      </div>
+    </section>
+
+    <section class="share-sheet hidden" id="shareSheet" aria-live="polite">
+      <div class="share-card">
+        <p class="share-title">הטקסט מוכן לשיתוף</p>
+        <textarea id="shareText" readonly></textarea>
+        <div class="completion-actions">
+          <button class="action-btn primary" id="copyShareBtn" type="button">העתקה</button>
+          <button class="action-btn secondary" id="closeShareBtn" type="button">סגירה</button>
+        </div>
+      </div>
+    </section>
+
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>
